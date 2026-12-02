@@ -14,7 +14,7 @@ export default function About() {
         <div className="space-y-5 text-lg text-neutral-400 leading-relaxed">
           <p>
             Peninsula Web Services is an independent web studio in{' '}
-            <strong className="text-white">Sturgeon Bay, Wisconsin</strong>. We build high-performance
+            <strong className="text-white">the United States</strong>. We build high-performance
             websites and AI tools for businesses that want to look exceptional and perform even better.
           </p>
           <p>

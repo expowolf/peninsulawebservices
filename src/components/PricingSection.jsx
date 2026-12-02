@@ -258,24 +258,34 @@ function BillingToggle() {
 
   return (
     <div className="flex justify-center">
-      <div ref={wrapRef} className="relative flex w-fit items-center rounded-full bg-neutral-900/10 p-1">
+      {/* Visible segmented control: bordered track + dividers so all three
+          options clearly read as tabs on the black theme. */}
+      <div
+        ref={wrapRef}
+        className="relative inline-flex w-fit items-stretch border border-neutral-700 bg-neutral-900 divide-x divide-neutral-700"
+        role="tablist"
+        aria-label="Billing period"
+      >
         <motion.div
-          className="absolute left-0 top-1 bottom-1 rounded-full bg-steel-500"
+          className="absolute top-0 bottom-0 bg-steel-500 z-0"
           style={pill}
           transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+          aria-hidden="true"
         />
         {MODES.map((m) => (
           <button
             key={m.id}
             ref={(el) => (btnRefs.current[m.id] = el)}
             onClick={() => onSelect(m.id)}
-            className={`relative z-10 rounded-full px-4 sm:px-6 py-2 text-sm font-medium transition-colors ${
-              mode === m.id ? 'text-white' : 'text-slate-400 hover:text-white'
+            role="tab"
+            aria-selected={mode === m.id}
+            className={`relative z-10 px-5 sm:px-7 py-2.5 text-sm font-semibold transition-colors ${
+              mode === m.id ? 'text-white' : 'text-neutral-300 hover:text-white'
             }`}
           >
             {m.label}
             {m.note && (
-              <span className={`hidden sm:inline ml-1 ${mode === m.id ? 'text-white/80' : 'text-steel-400'}`}>
+              <span className={`hidden sm:inline ml-1.5 font-normal ${mode === m.id ? 'text-white/80' : 'text-steel-400'}`}>
                 ({m.note})
               </span>
             )}
@@ -283,6 +293,49 @@ function BillingToggle() {
         ))}
       </div>
     </div>
+  );
+}
+
+/**
+ * Slot-machine price: the digits spin through values, then land on the real
+ * price and rest there (the true price is what's shown most of the time).
+ * Static under prefers-reduced-motion.
+ */
+function SlotPrice({ target }) {
+  const [display, setDisplay] = useState(target);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplay(target);
+      return;
+    }
+    let spin;
+    let cycle;
+    const roll = () => {
+      let ticks = 0;
+      clearInterval(spin);
+      spin = setInterval(() => {
+        // Spin through plausible figures, then settle on the real price.
+        setDisplay(Math.floor(Math.random() * 900) + 50);
+        if (++ticks >= 11) {
+          clearInterval(spin);
+          setDisplay(target);
+        }
+      }, 85);
+    };
+    roll();
+    cycle = setInterval(roll, 5200); // rest on the true price between rolls
+    return () => {
+      clearInterval(spin);
+      clearInterval(cycle);
+    };
+  }, [target]);
+
+  return (
+    <NumberFlow
+      value={display}
+      format={{ style: 'currency', currency: 'USD', minimumFractionDigits: 0 }}
+    />
   );
 }
 
@@ -324,10 +377,7 @@ function PricingCard({ plan, index }) {
         <p className="mt-2 text-sm text-slate-400">{plan.description}</p>
         <div className="mt-6 flex items-baseline justify-center gap-x-1">
           <span className="text-5xl font-bold tracking-tight text-white tabular-nums">
-            <NumberFlow
-              value={value}
-              format={{ style: 'currency', currency: 'USD', minimumFractionDigits: 0 }}
-            />
+            <SlotPrice target={value} />
           </span>
           <span className="text-sm font-semibold text-slate-400">/ {period}</span>
         </div>

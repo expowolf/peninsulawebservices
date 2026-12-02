@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import HeroAG from '../components/HeroAG.jsx';
-import MapSection from '../components/MapSection.jsx';
+import IndustriesSection from '../components/IndustriesSection.jsx';
 import ClaudeCodeMockup from '../components/ClaudeCodeMockup.jsx';
 
 // framer-motion / confetti / number-flow are only needed here; lazy chunks.
@@ -69,7 +69,7 @@ export default function Home() {
   return (
     <div>
       <HeroAG />
-      <MapSection />
+      <IndustriesSection />
 
       {/* Scroll-animated showcase: AI-assisted development */}
       <section className="bg-black">
@@ -97,7 +97,7 @@ export default function Home() {
       <Suspense fallback={<div className="bg-slate-950 h-[600px]" />}>
         <PricingSection
           plans={pricingPlans}
-          title="Simple, transparent pricing"
+          title="Get Your Quote Today"
           description="Choose a one-time project build or an ongoing care plan — no surprises, ever."
         />
       </Suspense>

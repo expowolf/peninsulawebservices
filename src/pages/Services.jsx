@@ -17,7 +17,7 @@ const services = [
   {
     icon: MapPin,
     title: 'Local Marketing',
-    desc: 'We know Door County. Get found on Google Maps, manage your reviews, and plan campaigns that actually work.',
+    desc: 'Get found on Google Maps, manage reviews, and run campaigns that work — in any market.',
     features: ['Google optimization', 'Local SEO', 'Reviews management', 'Analytics'],
   },
 ];

@@ -21,8 +21,8 @@ const columns = [
     title: 'Contact',
     links: [
       { label: '(920) 370-9543', href: 'tel:+19203709543' },
-      { label: 'dcpeninsulaweb@gmail.com', href: 'mailto:dcpeninsulaweb@gmail.com' },
-      { label: 'Sturgeon Bay, WI', href: '#' },
+      { label: 'wolfpeninsulaweb@gmail.com', href: 'mailto:wolfpeninsulaweb@gmail.com' },
+      { label: 'Remote · Serving all 50 states', href: '#' },
     ],
   },
 ];
@@ -69,7 +69,7 @@ export default function Footer() {
           <ul className="flex items-center gap-5">
             <li><a href="#" className="hover:text-white">Privacy</a></li>
             <li><a href="#" className="hover:text-white">Terms</a></li>
-            <li><span className="text-slate-400">Made in Wisconsin</span></li>
+            <li><span className="text-slate-400">Serving clients nationwide</span></li>
           </ul>
         </div>
       </div>

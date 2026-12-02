@@ -10,7 +10,7 @@ export default function Contact() {
     const body = encodeURIComponent(
       `Name: ${form.name}\nBusiness: ${form.business}\nEmail: ${form.email}\nPhone: ${form.phone}\n\nMessage:\n${form.message}`
     );
-    window.location.href = `mailto:dcpeninsulaweb@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:wolfpeninsulaweb@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -97,11 +97,11 @@ export default function Contact() {
               </a>
             </p>
             <p>
-              <a href="mailto:dcpeninsulaweb@gmail.com" className="text-steel-500 font-semibold hover:underline">
-                dcpeninsulaweb@gmail.com
+              <a href="mailto:wolfpeninsulaweb@gmail.com" className="text-steel-500 font-semibold hover:underline">
+                wolfpeninsulaweb@gmail.com
               </a>
             </p>
-            <p className="text-neutral-300">Sturgeon Bay, Wisconsin</p>
+            <p className="text-neutral-300">Remote — serving clients nationwide</p>
           </div>
         </div>
       </div>
