@@ -1,4 +1,5 @@
 import Reveal from './Reveal.jsx';
+import Photo from './Photo.jsx';
 import { ArrowUpRight } from 'lucide-react';
 
 /**
@@ -51,12 +52,7 @@ export default function IndustriesSection() {
           {industries.map(({ label, desc, img, span }, i) => (
             <Reveal key={label} delay={i * 90} className={span}>
               <article className="group relative h-72 overflow-hidden border border-neutral-800 hover:border-steel-600 transition-colors">
-                <img
-                  src={img}
-                  alt={label}
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover opacity-45 grayscale group-hover:opacity-70 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                />
+                <Photo src={img} alt={label} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                 <div className="relative h-full flex flex-col justify-end p-6">
                   <h3 className="font-display text-xl font-bold text-white">{label}</h3>
