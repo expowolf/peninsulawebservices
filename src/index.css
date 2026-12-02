@@ -63,50 +63,6 @@
 
 /* ---------- Animation keyframes (plain CSS so Tailwind won't purge) ---------- */
 
-@keyframes orbit {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-@keyframes pulse-ring {
-  0%   { transform: scale(0.6); opacity: 0.9; }
-  70%  { transform: scale(2.4); opacity: 0; }
-  100% { transform: scale(2.4); opacity: 0; }
-}
-
-/* "Computer building a website" assembly */
-@keyframes assemble {
-  0%   { opacity: 0; transform: translateY(10px) scale(0.96); }
-  10%  { opacity: 1; transform: translateY(0) scale(1); }
-  86%  { opacity: 1; transform: translateY(0) scale(1); }
-  96%  { opacity: 0; transform: translateY(-6px); }
-  100% { opacity: 0; }
-}
-@keyframes type-line {
-  0%   { width: 0; }
-  12%  { width: var(--w, 100%); }
-  86%  { width: var(--w, 100%); }
-  96%  { width: 0; }
-  100% { width: 0; }
-}
-@keyframes cursor-path {
-  0%   { transform: translate(20px, 70px); opacity: 0; }
-  8%   { opacity: 1; }
-  40%  { transform: translate(120px, 96px); }
-  62%  { transform: translate(150px, 150px); }
-  66%  { transform: translate(150px, 150px) scale(0.82); }  /* click */
-  70%  { transform: translate(150px, 150px) scale(1); }
-  90%  { transform: translate(150px, 150px); opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes float-soft {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
-}
-
-.anim-assemble { animation: assemble 7s ease-in-out infinite both; }
-.anim-type     { animation: type-line 7s ease-in-out infinite both; }
-.anim-float    { animation: float-soft 5s ease-in-out infinite; }
-
 /* Per-word entrance: GPU-only (translate3d/opacity), finite — no infinite
    per-glyph animations competing on first paint. */
 @keyframes word-in {
@@ -124,30 +80,20 @@
   font-size: clamp(2.75rem, 8vw, 6.5rem);
 }
 
-/* Wisconsin map animations */
-@keyframes wi-draw {
-  to { stroke-dashoffset: 0; }
-}
-@keyframes wi-fade {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-@keyframes wi-pin-drop {
-  0%   { opacity: 0; transform: translateY(-14px) scale(0.4); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes wi-pulse {
-  0%   { transform: scale(0.6); opacity: 0.9; }
-  80%  { opacity: 0; }
-  100% { transform: scale(3.4); opacity: 0; }
-}
-
-/* Infinite horizontal ticker (icon strip) */
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
 /* Hide native scrollbar on horizontally-scrolling card rails */
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Never-ending slot reel (pricing). 11 digits tall; loops 0 -> 0 seamlessly. */
+@keyframes slot-reel {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-10em); }
+}
+
+/* The global reduced-motion rule freezes every animation, which would leave the
+   reels parked on a literal "$000". Swap in a static placeholder instead. */
+.slot-static { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .slot-reels  { display: none; }
+  .slot-static { display: inline; }
+}
