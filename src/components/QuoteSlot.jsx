@@ -11,7 +11,16 @@ function Reel({ duration }) {
   return (
     <span
       className="relative inline-block overflow-hidden align-baseline"
-      style={{ height: '1em', width: '0.60em' }}
+      style={{
+        height: '1em',
+        width: '0.68em',
+        // Feather the top/bottom edges so digits entering and leaving the
+        // window fade out instead of being sliced off by a hard crop.
+        maskImage:
+          'linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%)',
+        WebkitMaskImage:
+          'linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%)',
+      }}
       aria-hidden="true"
     >
       <span
